@@ -16,7 +16,7 @@ Both the RNN and the developer code maintain dialog state. Each action template 
 1. **Utterance** : The user provides an utterance as text. 
 2. **BoW** : Bag of words representation of the utterance is done.
 3. **Utterance Embedding** : Average word embedding of utterance is calculated. 300 dimensional word2vec is used. The update of the word embeddings is forbidden during training.
-4. **Entity Extraction** : Identify entities in the utterance, like name, place, time, etc,.
+4. **Entity Extraction** : Identify entities in the utterance, like name, place, time, etc,; simple string matching approach is proposed in the paper
 5. **Entity Tracking** : Map entities in the utterance, to a row in database; override existing entities (in buffer) with new entities.
 6. **Action Mask** : A bit vector representation of which actions are allowed given the context at current timestamp (turn)
    - **Context Features** : Handwritten features extracted from entities that may be useful for distinguishing among actions
@@ -29,8 +29,14 @@ Both the RNN and the developer code maintain dialog state. Each action template 
    - In a supervised learning setting, the action that has the maximum probability is selected
    - In a reinforcement learning setting, an action is sampled from the distribution
 12. **Entity Output** : Based on the selected action, entities are filled in; fully-formed actions are produced
+13. Depending on the action, 
+   - An API call is made, which fetches info and provides rich content to user, and depending on dialog state, contributes to the feature vector, to be passed to RNN, during next time step (turn)
+   - If the action is just text, it is rendered to the user
+14. The action taken, also contributes to the feature vector.
 
 
+- LSTM is used in RNN
+- AdaDelta optimizer is chosen for training
 
 
-
+## Reinforcement Learning

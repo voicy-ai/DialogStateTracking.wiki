@@ -11,6 +11,8 @@
 3. Domain Specific Action Template
 4. Entity Extraction Module
 
+![](https://raw.githubusercontent.com/voicy-ai/DialogStateTracking/master/images/hcn-block-diagram.png)
+
 Both the RNN and the developer code maintain dialog state. Each action template can be a textual communicative action or an API call. 
 
 1. **Utterance** : The user provides an utterance as text. 

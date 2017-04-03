@@ -40,3 +40,75 @@ Both the RNN and the developer code maintain dialog state. Each action template 
 
 
 ## Reinforcement Learning
+
+> Once a system operates at a scale, interacting with a large number of users, it is desirable for the system to continue to learn autonomously using reinforcement learning. Policy Gradient method is selected for optimization.
+
+A model $$\pi$$ is is parameterized by **w** and outputs a distribution from which actions are sampled at each time step. At the end of the dialog, the reward *G* for the dialog is computed and the gradients of the probabilities of the actions taken with respect to the model weights are computed. The weights are then adjusted by taking a gradient step proportional to the return:
+
+The LSTM in the network, represents the stochastic polity $$\pi$$, which outputs a distribution over a given dialog history **h**, parameterized by **w**. The baseline **b** is an estimate of average reward for the current policy. 
+
+> "better" dialogs receive a positive gradient step, making the actions selected more likely and "worse" dialogs receive a negative gradient step, making the actions selected less likely.
+
+> Supervised Learning and Reinforcement Learning can be applied to the same network. After each RL gradient step, we check whether the updated policy reconstructs the training set. If not, we re-run SL gradient steps on the training set until the model reproduces the training set. This allows new training dialogs to be added at any time during RL optimization. 
+
+## Implementation
+
+### Keras Model Specification
+
+```python
+# Given:
+# obs_size, action_size, nb_hidden
+g = Graph()
+g.add_input(
+name=’obs’,
+input_shape=(None, obs_size)
+)
+g.add_input(
+name=’prev_action’,
+input_shape=(None, action_size)
+)
+g.add_input(
+name=’avail_actions’,
+input_shape=(None, action_size)
+)
+g.add_node(
+LSTM(
+n_hidden,
+return_sequences=True,
+activation=’tanh’,
+),
+name=’h1’,
+inputs=[
+’obs’,
+’prev_action’,
+’avail_actions’
+]
+)
+g.add_node(
+TimeDistributedDense(
+action_size,
+activation=’softmax’,
+),
+name=’h2’,
+input=’h1’
+)
+g.add_node(
+Activation(
+activation=normalize,
+),
+name=’action’,
+inputs=[’h2’,’avail_actions’],
+merge_mode=’mul’,
+create_output=True
+)
+g.compile(
+optimizer=Adadelta(clipnorm=1.),
+sample_weight_modes={
+’action’: ’temporal’
+},
+loss={
+’action’:’categorical_crossentropy’
+}
+)
+```
+

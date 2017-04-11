@@ -16,15 +16,15 @@
 Both the RNN and the developer code maintain dialog state. Each action template can be a textual communicative action or an API call. 
 
 1. **Utterance** : The user provides an utterance as text. 
-2. **BoW** : Bag of words representation of the utterance is done.
-3. **Utterance Embedding** : Average word embedding of utterance is calculated. 300 dimensional word2vec is used. The update of the word embeddings is forbidden during training.
-4. **Entity Extraction** : Identify entities in the utterance, like name, place, time, etc,; simple string matching approach is proposed in the paper
-5. **Entity Tracking** : Map entities in the utterance, to a row in database; override existing entities (in buffer) with new entities.
+2. [**BoW**](https://github.com/voicy-ai/DialogStateTracking/blob/master/src/hcn/bow_encode.py#L25) : Bag of words representation of the utterance is done.
+3. [**Utterance Embedding**](https://github.com/voicy-ai/DialogStateTracking/blob/master/src/hcn/utt_embed.py#L11) : Average word embedding of utterance is calculated. 300 dimensional word2vec is used. The update of the word embeddings is forbidden during training.
+4. [**Entity Extraction**](https://github.com/voicy-ai/DialogStateTracking/blob/master/src/hcn/ent_tracker.py#L37) : Identify entities in the utterance, like name, place, time, etc,; simple string matching approach is proposed in the paper
+5. [**Entity Tracking**](https://github.com/voicy-ai/DialogStateTracking/blob/master/src/hcn/ent_tracker.py#L42) : Map entities in the utterance, to a row in database; override existing entities (in buffer) with new entities.
 6. **Action Mask** : A bit vector representation of which actions are allowed given the context at current timestamp (turn)
-   - **Context Features** : Handwritten features extracted from entities that may be useful for distinguishing among actions
+   - [**Context Features**](https://github.com/voicy-ai/DialogStateTracking/blob/master/src/hcn/ent_tracker.py#L48) : Handwritten features extracted from entities that may be useful for distinguishing among actions
    - A feature vector is formed based on information extracted from (1) to (5).
 7. The feature vector is passed to an RNN
-8. RNN computes and maintains a hidden(internal) state
+8. [RNN](https://github.com/voicy-ai/DialogStateTracking/blob/master/src/hcn/lstm_net.py) computes and maintains a hidden(internal) state
 9. Based on the hidden state, an output distribution over the list of distinct system action templates
 10. The action mask from (6), is applied as elementwise multiplication which should elimante non-permitted actions in the probability distribution over all actions
 11. An action is selected from the output distribution

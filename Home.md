@@ -4,7 +4,7 @@
 
 In contrast to Question Answering systems that answer a question given a context, Dialog Systems need to keep track of the state of the dialogue, acquire evidence from the conversation, perform slot filling and finally issue an api call, which will fetch information from knowledge base (database) or perform an action. Observe in the figure below, a sample dialogue between a virtual agent and a customer, in restaurant domain.
 
-![](https://raw.githubusercontent.com/voicy-ai/DialogStateTracking/master/tasks.png)
+![](https://raw.githubusercontent.com/voicy-ai/DialogStateTracking/master/images/tasks.png)
 
 ## Tasks
 

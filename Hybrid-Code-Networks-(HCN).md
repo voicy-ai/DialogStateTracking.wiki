@@ -114,3 +114,22 @@ loss={
 )
 ```
 
+## Action Templates
+
+- 'any preference on a type of cuisine',
+- 'api_call <cuisine> <location> <party_size> <rest_type>',
+- 'great let me do the reservation',
+- 'hello what can i help you with today',
+- 'here it is <restaurant>',
+- 'how many people would be in your party',
+- "i'm on it",
+- 'is there anything i can help you with',
+- 'ok let me look into some options for you',
+- 'sure is there anything else to update',
+- 'sure let me find an other option for you',
+- 'what do you think of this option: <restaurant>',
+- 'where should it be',
+- 'which price range are looking for',
+- "you're welcome",
+- 'No choices available that fit your criteria' (custom template)
+
